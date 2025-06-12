@@ -1,0 +1,46 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+:root {
+  --primary-color: #704a52;
+  --primary-font-color: #fcfbf9;
+  --secondary-font-color: #503e3e;
+  --unusual-color: #a13531;
+}
+
+body {
+  background-color: var(--primary-color) !important;
+  color: var(--primary-font-color);
+}
+.parent-div {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 50px;
+  flex-direction: column;
+  gap: 20px;
+  justify-content: center;
+}
+
+h1 {
+  font-size: 50px;
+}
+.sunny {
+  animation: sunnyRotate linear infinite 5000ms forwards;
+}
+
+@keyframes sunnyRotate {
+  0% {
+    rotate: 0deg;
+    scale: 1;
+  }
+  50% {
+    scale: 1.2;
+    rotate: 180deg;
+  }
+  100% {
+    scale: 1;
+    rotate: 360deg;
+  }
+}
