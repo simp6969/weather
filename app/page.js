@@ -14,7 +14,7 @@ export default function LandingPage() {
             "https://api.ipstack.com/" +
               data.ip +
               "?access_key=" +
-              process.env.NEXT_PUBLIC_IP_LOCATION_API_KEY
+              process.env.API_MY_FAM
           )
             .then((res) => res.json())
             .then((data) =>
