@@ -11,6 +11,7 @@
 body {
   background-color: var(--primary-color) !important;
   color: var(--primary-font-color);
+  user-select: none;
 }
 .parent-div {
   width: 100vw;

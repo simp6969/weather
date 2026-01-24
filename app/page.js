@@ -4,43 +4,36 @@ import { useEffect, useState } from "react";
 
 export default function LandingPage() {
   const [pageState, setPageState] = useState({});
-
+  useEffect(() => {}, []);
   useEffect(() => {
     async function ats() {
-      await fetch("https://api.ipify.org?format=json")
-        .then((response) => response.json())
-        .then(async (data) => {
-          await fetch(
-            "https://api.ipstack.com/" +
-              data.ip +
-              "?access_key=" +
-              process.env.API_MY_FAM
-          )
-            .then((res) => res.json())
-            .then((data) =>
-              // setPageState({
-              //   ...pageState,
-              //   latitude: data.latitude,
-              //   longitude: data.longitude,
-              //   city: data.city,
-              // })
-              fetch(
-                "https://api.openweathermap.org/data/2.5/weather?lat=" +
-                  data.latitude +
-                  "&lon=" +
-                  data.longitude +
-                  "&appid=" +
-                  process.env.NEXT_PUBLIC_WEATHER_API_KEY +
-                  "&units=metric"
-              )
-                .then((res) => res.json())
-                .then((data) => setPageState({ ...pageState, ...data }))
-            );
-        })
-        .catch((error) => {
-          console.error("Error fetching IP:", error);
-        });
+      if ("geolocation" in navigator) {
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            const lat = position.coords.latitude;
+            const lng = position.coords.longitude;
+
+            fetch(
+              "https://api.openweathermap.org/data/2.5/weather?lat=" +
+                lat +
+                "&lon=" +
+                lng +
+                "&appid=" +
+                process.env.NEXT_PUBLIC_WEATHER_API_KEY +
+                "&units=metric",
+            )
+              .then((res) => res.json())
+              .then((data) => setPageState({ ...pageState, ...data }));
+          },
+          (error) => {
+            console.error("Error getting user location:", error);
+          },
+        );
+      } else {
+        console.error("Geolocation is not supported by this browser.");
+      }
     }
+
     ats();
   }, []);
   console.log(pageState);
